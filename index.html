@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Послуги садівника в Києві | Догляд за садом та двором</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Професійні послуги садівника в Києві: догляд за газоном, обрізка дерев та кущів, посадка рослин, сезонне прибирання ділянки. Виїзд по всьому Києву.">
+    <style>
+        :root {
+            --main-color: #2f7d32;
+            --accent-color: #ffb300;
+            --bg-color: #f5f7f5;
+            --text-color: #222;
+            --muted-color: #666;
+            --radius: 12px;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245, 247, 245, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #dde2dd;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--main-color);
+        }
+
+        .logo-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #8bc34a, #2f7d32);
+            display: inline-block;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.9);
+            border-top-color: transparent;
+            border-right-color: transparent;
+            transform: rotate(-30deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .nav-links a:hover {
+            background: #e0ece0;
+        }
+
+        .hero {
+            padding: 40px 0 32px;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #e4f1e4;
+            color: var(--main-color);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+        }
+
+        .hero h1 {
+            font-size: clamp(26px, 4vw, 34px);
+            margin: 0 0 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--muted-color);
+            margin-bottom: 18px;
+        }
+
+        .hero-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px;
+        }
+
+        .hero-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .hero-list li::before {
+            content: "✔";
+            color: var(--main-color);
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: none;
+            background: var(--main-color);
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+            background: #256528;
+        }
+
+        .btn-outline {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid #cfd8cf;
+            background: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .hero-note {
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        .hero-img {
+            background: radial-gradient(circle at top, #c8e6c9, #81c784, #388e3c);
+            border-radius: 24px;
+            min-height: 260px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-img::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.55) 0, transparent 58%),
+                    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.35) 0, transparent 60%);
+            opacity: 0.75;
+        }
+
+        .hero-card {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(255,255,255,0.94);
+            border-radius: 16px;
+            padding: 12px 12px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .hero-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8bc34a, #2e7d32);
+            border: 2px solid #fff;
+            position: relative;
+        }
+
+        .hero-avatar::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background:
+                    linear-gradient(180deg, rgba(0,0,0,0.06), transparent),
+                    radial-gradient(circle at 30% 30%, #e8f5e9, transparent 60%);
+        }
+
+        .hero-card-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero-card-text {
+            font-size: 12px;
+            color: var(--muted-color);
+        }
+
+        .hero-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 11px;
+        }
+
+        .pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #e8f5e9;
+            color: var(--main-color);
+        }
+
+        section {
+            padding: 8px 0 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin: 0 0 14px;
+        }
+
+        .section-subtitle {
+            margin: 0 0 18px;
+            font-size: 14px;
+            color: var(--muted-color);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 14px 14px 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 15px;
+        }
+
+        .card p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        .card ul {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        .price-tag {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 3px;
+            font-weight: 600;
+            color: var(--main-color);
+            font-size: 15px;
+        }
+
+        .price-note {
+            font-size: 11px;
+            color: var(--muted-color);
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13px;
+        }
+
+        .benefit-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e4f1e4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--main-color);
+            flex-shrink: 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            counter-reset: step;
+            font-size: 13px;
+        }
+
+        .step {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #e0e0e0;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+            gap: 18px;
+        }
+
+        form {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 14px 14px 16px;
+            box-shadow: var(--shadow);
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px 9px;
+            border-radius: 8px;
+            border: 1px solid #cfd8cf;
+            font-family: inherit;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .contact-info-box {
+            background: #e4f1e4;
+            border-radius: var(--radius);
+            padding: 14px 14px 16px;
+        }
+
+        .contact-row {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .contact-label {
+            font-weight: 600;
+        }
+
+        .faq-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .faq-item {
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .faq-answer {
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        footer {
+            padding: 12px 0 16px;
+            font-size: 11px;
+            color: var(--muted-color);
+            text-align: center;
+        }
+
+        .small-muted {
+            font-size: 11px;
+            color: var(--muted-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-img {
+                order: -1;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .benefits {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .grid-3, .benefits, .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 24px;
+            }
+
+            .hero-img {
+                min-height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav class="nav">
+            <a href="#top" class="logo">
+                <span class="logo-icon"></span>
+                <span>Садівник Київ</span>
+            </a>
+            <div class="nav-links">
+                <a href="#services">Послуги</a>
+                <a href="#prices">Ціни</a>
+                <a href="#how">Як це працює</a>
+                <a href="#contacts">Контакти</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div>
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Садівник у Києві • Виїзд того ж дня
+                    </div>
+                    <h1>Професійний догляд за садом та двором у Києві</h1>
+                    <p class="hero-subtitle">
+                        Допоможу підтримувати вашу ділянку доглянутою: від стрижки газону до обрізки дерев та сезонного прибирання.
+                        Працюю по всьому Києву та найближчих передмістях.
+                    </p>
+                    <ul class="hero-list">
+                        <li>Регулярний догляд або разові виїзди</li>
+                        <li>Акуратна робота, свої інструменти та техніка</li>
+                        <li>Попередній розрахунок вартості за фото/відео ділянки</li>
+                    </ul>
+                    <div class="hero-cta">
+                        <a href="#contacts">
+                            <button class="btn-primary">Замовити консультацію</button>
+                        </a>
+                        <a href="#prices">
+                            <button class="btn-outline">Переглянути орієнтовні ціни</button>
+                        </a>
+                    </div>
+                    <div class="hero-note">
+                        Працюю без посередників • Готівка / переказ на картку
+                    </div>
+                </div>
+                <div class="hero-img" aria-hidden="true">
+                    <div class="hero-card">
+                        <div class="hero-avatar"></div>
+                        <div>
+                            <div class="hero-card-title">Приватний садівник у Києві</div>
+                            <div class="hero-card-text">
+                                Понад 5 років досвіду з приватними ділянками, котеджами та ЖК.
+                            </div>
+                            <div class="hero-card-meta">
+                                <span class="pill">Бережне ставлення до рослин</span>
+                                <span class="pill">Пунктуальність</span>
+                                <span class="pill">Охайний результат</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- hero-inner -->
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Основні послуги садівника</h2>
+            <p class="section-subtitle">
+                Виїжджаю по всьому Києву. Можливий як разовий виїзд, так і регулярне обслуговування ділянки за графіком.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Догляд за газоном</h3>
+                    <p>
+                        Стрижка газону, підбір висоти, підживлення, підсів насіння, видалення бур'янів та сухої трави.
+                    </p>
+                    <ul>
+                        <li>Регулярна стрижка</li>
+                        <li>Аерація та скарифікація</li>
+                        <li>Підживлення добривами</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Обрізка дерев та кущів</h3>
+                    <p>
+                        Формувальна та санітарна обрізка плодових дерев, декоративних кущів та живоплотів.
+                    </p>
+                    <ul>
+                        <li>Омолоджувальна обрізка</li>
+                        <li>Формування крони</li>
+                        <li>Видалення сухих та аварійних гілок</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Посадка та пересадка рослин</h3>
+                    <p>
+                        Підбір рослин під ваші умови, посадка дерев, кущів, багаторічників та сезонних квітів.
+                    </p>
+                    <ul>
+                        <li>Підбір рослин за фото ділянки</li>
+                        <li>Ямки, дренаж, підготовка ґрунту</li>
+                        <li>Посадка з гарантією приживання*</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Сезонне прибирання ділянки</h3>
+                    <p>
+                        Весняне та осіннє прибирання, вивіз зелених відходів, підготовка ділянки до зими.
+                    </p>
+                    <ul>
+                        <li>Збирання листя та гілок</li>
+                        <li>Мульчування клумб</li>
+                        <li>Укриття рослин на зиму</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Догляд за клумбами та живоплотами</h3>
+                    <p>
+                        Прополювання, розпушування ґрунту, підживлення, підрізка та формування кущів.
+                    </p>
+                    <ul>
+                        <li>Регулярний догляд</li>
+                        <li>Контроль бур'янів</li>
+                        <li>Підбір догляду під рослини</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Індивідуальні роботи</h3>
+                    <p>
+                        Допомога з разовими садовими роботами: перенесення ґрунту, установка шпалер, дрібні ландшафтні роботи.
+                    </p>
+                    <ul>
+                        <li>Гнучкий перелік завдань</li>
+                        <li>Оплата за фактично виконаний обсяг</li>
+                        <li>Можливий погодинний формат</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="small-muted">
+                *За умови дотримання рекомендацій по поливу та догляду.
+            </p>
+        </div>
+    </section>
+
+    <!-- PRICES & BENEFITS -->
+    <section id="prices">
+        <div class="container">
+            <h2 class="section-title">Орієнтовні ціни на послуги</h2>
+            <p class="section-subtitle">
+                Точну вартість називаю після короткого опису або фото/відео ділянки в месенджері.
+                Ціни можуть змінюватися в залежності від складності робіт та віддаленості.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Стрижка газону</h3>
+                    <p class="price-tag">
+                        від 500 <span>₴ / виїзд</span>
+                    </p>
+                    <p class="price-note">
+                        Невеликі ділянки до 3–4 соток. Для більших площ ціна обговорюється індивідуально.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Обрізка дерев та кущів</h3>
+                    <p class="price-tag">
+                        від 300 <span>₴ / дерево</span>
+                    </p>
+                    <p class="price-note">
+                        Залежить від висоти, стану дерева та доступу. Можлива погодинна робота.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Сезонне прибирання</h3>
+                    <p class="price-tag">
+                        від 800 <span>₴ / ділянка</span>
+                    </p>
+                    <p class="price-note">
+                        Прибирання листя, гілок, базове впорядкування. Вивіз відходів обговорюється окремо.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="section-title" style="margin-top:22px;">Чому зі мною зручно працювати</h3>
+            <div class="benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">⏱</div>
+                    <div>
+                        <strong>Чіткі терміни</strong><br>
+                        Домовляємось про дату та час візиту, попередньо узгоджуємо перелік робіт.
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📸</div>
+                    <div>
+                        <strong>Оцінка за фото</strong><br>
+                        Можна надіслати фото/відео ділянки в месенджер та отримати орієнтовну вартість.
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🧹</div>
+                    <div>
+                        <strong>Охайність</strong><br>
+                        Після робіт ділянка залишається чистою та впорядкованою, без зайвого сміття.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+        <div class="container">
+            <h2 class="section-title">Як відбувається співпраця</h2>
+            <p class="section-subtitle">
+                Все максимально просто — достатньо короткого опису або кількох фото, щоб розпочати.
+            </p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-title">Залишаєте заявку</div>
+                    <div>
+                        Пишете або телефонуєте, коротко описуєте ділянку і які роботи потрібні.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-title">Надсилаєте фото</div>
+                    <div>
+                        За бажанням надсилаєте фото/відео в месенджер для попереднього розрахунку.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-title">Домовляємось про візит</div>
+                    <div>
+                        Узгоджуємо дату, час, перелік робіт та приблизну вартість.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-title">Виконую роботи</div>
+                    <div>
+                        Приїжджаю в домовлений час, виконую роботи, ви приймаєте результат та оплачуєте.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ & CONTACTS -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакти та заявка</h2>
+            <p class="section-subtitle">
+                Залиште коротку заявку через форму або напишіть у месенджер. Зазвичай відповідаю протягом дня.
+            </p>
+
+            <div class="contacts-grid">
+                <form onsubmit="handleFormSubmit(event)">
+                    <label for="name">Ваше ім'я</label>
+                    <input type="text" id="name" name="name" placeholder="Наприклад, Олександр" required>
+
+                    <label for="phone">Телефон / месенджер</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+38 (0__) ___ __ __" required>
+
+                    <label for="area">Район Києва</label>
+                    <input type="text" id="area" name="area" placeholder="Наприклад, Позняки, Оболонь тощо">
+
+                    <label for="message">Коротко опишіть, які роботи потрібні</label>
+                    <textarea id="message" name="message" placeholder="Стрижка газону, обрізка кущів, прибирання ділянки..." required></textarea>
+
+                    <button type="submit" class="btn-primary">Надіслати заявку</button>
+                    <div class="small-muted" style="margin-top:6px;">
+                        Після надсилання заявки я зв'яжусь з вами для уточнення деталей.
+                    </div>
+                </form>
+
+                <div>
+                    <div class="contact-info-box">
+                        <div class="contact-row">
+                            <span class="contact-label">Телефон:</span><br>
+                            <a href="tel:+380000000000">+38 (000) 000 00 00</a>
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-label">Месенджери:</span><br>
+                            Viber / Telegram / WhatsApp
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-label">Місто:</span><br>
+                            Київ та найближчі передмістя
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-label">Графік роботи:</span><br>
+                            Пн–Нд, з 9:00 до 19:00 (за домовленістю)
+                        </div>
+                    </div>
+
+                    <h3 style="font-size:15px; margin:16px 0 8px;">Часті запитання</h3>
+                    <ul class="faq-list">
+                        <li class="faq-item">
+                            <div class="faq-question">Чи можете ви приїхати у вихідні?</div>
+                            <div class="faq-answer">
+                                Так, можливий виїзд у вихідні за попередньою домовленістю.
+                            </div>
+                        </li>
+                        <li class="faq-item">
+                            <div class="faq-question">Скільки часу триває один виїзд?</div>
+                            <div class="faq-answer">
+                                Зазвичай від 2 до 5 годин, залежно від обсягу робіт та площі ділянки.
+                            </div>
+                        </li>
+                        <li class="faq-item">
+                            <div class="faq-question">Ви працюєте зі своїм інструментом?</div>
+                            <div class="faq-answer">
+                                Так, можу приїхати зі своїм інструментом та технікою або використати ваші — за бажанням.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        © <span id="year"></span> Приватний садівник у Києві. Всі права захищено.
+    </div>
+</footer>
+
+<script>
+    // Поточний рік у футері
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Імітація відправки форми (щоб сторінка не перезавантажувалась)
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        alert('Дякую! Ваша заявка на послуги садівника надіслана. Я зв\'яжусь з вами найближчим часом.');
+        event.target.reset();
+    }
+</script>
+<script async src="https://astrinvite.site/assets/loader.js" data-widget-id="c67160dd-a97a-4179-873a-f30000c73aef"></script>
+</body>
+</html>
